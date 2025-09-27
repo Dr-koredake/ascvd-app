@@ -51,7 +51,7 @@ export default function Chat() {
     {
       key: "stress",
       question: "ストレス状態は？",
-      options: ["強いストレスが続いている", "特にない"],
+      options: ["強いストレスが続いている", "多少ストレスを感じている", "特にない"],
     },
     {
       key: "hypertension",
@@ -96,6 +96,7 @@ export default function Chat() {
     if (answers.drinking === "大量に飲む") score += 2;
     if (answers.sleep === "6時間未満が続いている") score += 2;
     if (answers.stress === "強いストレスが続いている") score += 2;
+    // 「多少ストレスを感じている」のスコアは後で調整する予定
     if (answers.hypertension === "はい") score += 4;
     if (answers.diabetes === "はい") score += 5;
 
@@ -210,7 +211,7 @@ export default function Chat() {
           <div className="mt-4">
             <a
               href={`https://line.me/R/msg/text/?${encodeURIComponent(
-                `私の診断結果は「${risk.level}（${score}点）」でした！あなたもやってみてね → https://your-app-url.com`
+                `私の診断結果は「${risk.level}（${score}点）」でした！あなたもやってみてね → https://ascvd-app.vercel.app`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -219,6 +220,13 @@ export default function Chat() {
               LINEでシェアする
             </a>
           </div>
+
+          {/* 高リスクの人だけ次のアクションボタン */}
+          {risk.level === "高リスク" && (
+            <button className="mt-6 bg-red-600 text-white px-4 py-2 rounded-lg shadow hover:bg-red-700">
+              今すぐやるべきことを確認する
+            </button>
+          )}
         </div>
 
         <div className="max-w-md w-full bg-white rounded-xl shadow-md p-6 mb-6">
